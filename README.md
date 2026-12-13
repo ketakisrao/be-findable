@@ -1,28 +1,29 @@
 # be-findable
 
-**Make your personal site findable by search engines and AI assistants, in your own words.**
+**Let your work speak for you. Make your day-to-day work findable by the people, and the AI assistants, who are looking for someone like you.**
 
-People now ask Claude, Gemini, ChatGPT and Perplexity things like *"Who is Priya Shah?"* or *"Is Sam Okafor a good fit for a senior data engineering role?"* An assistant can only answer well if it can find and read your site. Most portfolios make that hard: content rendered only by JavaScript, no sitemap, no structured data, achievements buried in paragraphs, placeholder profile links.
+Hiring often judges engineers, designers and PMs on how they do in one interview, not on years of real work. Meanwhile, hiring managers increasingly ask Claude, Gemini or ChatGPT things like *"Who is Priya Shah?"* or *"Is Sam Okafor a good fit for our data platform team?"* Those assistants can only answer from what they can find and read. Most portfolios make that hard: content rendered only by JavaScript, no sitemap, no structured data, achievements buried in paragraphs, placeholder profile links.
 
-be-findable fixes that for any portfolio repo or personal site, and checks the result.
+be-findable helps anyone make their work readable, in their own words, so the right person can reach out with the right opportunity.
 
-- **An agent skill** that any AI coding tool can follow. It drafts your persona from the portfolio you already have, asks only about what it can't find (your goals, your audience, what to keep private, the questions people will ask about you), shows you a plan, and only then makes changes.
-- **A verifier**: one Python file with no dependencies. It checks a live site or a local build and reports pass, warn or fail.
+- **An agent skill** that any AI coding tool can follow.
+- **A verifier**: one Python file with no dependencies that assesses any site.
 
 ## How the skill works
 
-1. **Drafts your persona from your portfolio.** It reads your pages, About section, projects, writing and resume, and notes where each fact came from. Anything it inferred is marked as a guess.
-2. **Asks about the gaps.** Your objective and audience, the 3-6 questions people will ask an AI about you, what you're a good fit for and the evidence, what to keep private, and how you want to sound. Everything is saved as `user-persona.md`.
-3. **Audits your site** with the verifier, and checks whether the site answers each of your questions in plain text.
-4. **Shows you a plan** with the exact wording it will add. Nothing changes until you approve.
-5. **Applies the changes:**
+Give it your website, portfolio repo or blog:
+
+1. **Assess.** It checks your current findability and gives you two lists: what's already in place, and what's missing and why it matters.
+2. **Understand you.** It drafts your persona from your existing portfolio, noting where each fact came from. It only asks what it can't find: your goals, who you want to reach, what to keep private, the questions people will ask an AI about you, and what you're a good fit for. It saves the result as `user-persona.md`.
+3. **Plan.** It shows the exact changes and wording. Nothing changes until you approve.
+4. **Optimize.** It adds:
    - A short, quotable "who is" paragraph.
    - A "Good fit for" section, with evidence for each item.
    - Proof points written as standalone facts.
    - robots.txt, sitemap.xml and llms.txt.
    - Per-page titles, link previews, JSON-LD Person data and real links.
    - Prerendering, if your site needs it.
-6. **Verifies** the build and the live site, and lists what only you can do (like submitting your sitemap to Google Search Console).
+5. **Hand off.** It lists what it covered and the steps only you can take: making your LinkedIn profile public, adding a GitHub profile README, matching your headlines, submitting your sitemap.
 
 It never invents facts, numbers, seniority or fit.
 
@@ -52,27 +53,25 @@ python3 verify_seo.py --dir <build-folder> --base-url https://your-site.example
 Example output:
 
 ```
-Crawl files
-  PASS  robots.txt lets search and AI crawlers in - checked 11 crawlers
-  PASS  sitemap.xml exists - 12 URLs
-  PASS  llms.txt exists - 310 words
-  WARN  llms.txt has a 'Good fit for' section - add the roles or problems you're strongest in...
+be-findable assessment for https://your-site.example (live)
 
-Pages
-  FAIL  Content is in the HTML (not only rendered by JavaScript) - only 3 words in raw HTML; prerender this page
-        https://your-site.example/projects
+Already in place (12)
+  PASS  [Crawl files] robots.txt lets search and AI crawlers in - checked 11 crawlers
+  PASS  [Crawl files] sitemap.xml exists - 12 URLs
+  PASS  [Pages] Content is in the HTML (not only rendered by JavaScript) - 12 pages checked
+  PASS  [Identity] JSON-LD Person data on homepage - name: Priya Shah
+  ...
 
-Identity
-  PASS  JSON-LD Person data on homepage - name: Priya Shah
-  WARN  Same name on homepage title, JSON-LD and llms.txt - 'Priya Shah' not found in: homepage title
+Missing or needs work (4)
+  FAIL  [Crawl files] llms.txt exists - status 404
+  WARN  [Identity] Same name on homepage title, JSON-LD and llms.txt - 'Priya Shah' not found in: homepage title
+  WARN  [Links] No placeholder profile links - 'GitHub' -> https://github.com
+  WARN  [Profiles] GitHub profile README exists - create a public repo named priyashah with a README.md
 
-Links
-  WARN  No placeholder profile links - 'GitHub' -> https://github.com
-
-Summary: 14 passed, 3 warnings, 1 failed
+Summary: 12 in place, 1 missing, 3 to improve
 ```
 
-Options: `--json report.json` for CI, `--strict` to fail on warnings, `--quiet` to show only problems, `--max-pages N`.
+Options: `--json report.json` for CI, `--quiet` to show only what's missing, `--strict` to fail on warnings, `--skip-profiles` to skip the online GitHub check, `--max-pages N`.
 
 ## What the verifier checks
 
@@ -82,6 +81,7 @@ Options: `--json report.json` for CI, `--strict` to fail on warnings, `--quiet` 
 | Pages | Unique title and description per page; main text is in the raw HTML; no `noindex`; canonical points to the right page |
 | Identity | JSON-LD Person data with name, title and real profile links; Open Graph link-preview tags; the same name in your homepage title, JSON-LD and llms.txt |
 | Links | Pages reachable through real `<a href>` links; no placeholder profile links; links in llms.txt work |
+| Profiles | Site links to a LinkedIn profile and a GitHub profile; GitHub profile README exists and links back to the site |
 
 [`checklist.md`](skills/be-findable/references/checklist.md) explains each check and how to fix it. [`frameworks.md`](skills/be-findable/references/frameworks.md) covers static site generators, Next.js, React, Vue, SvelteKit, Angular, WordPress, Squarespace, Wix and Webflow.
 

@@ -36,6 +36,14 @@ Use this to explain results to the person, or to check a site by hand when the s
 | Name is consistent | The same name in the homepage title, JSON-LD and llms.txt helps assistants know these describe one person. | Use the same full name everywhere. |
 | llms.txt answers fit questions | A "Good fit for" section with evidence lets an assistant answer "Is X a good fit for Y?". | Add the section from the persona file. |
 
+## Profiles
+
+| Check | What it does | How to fix |
+|---|---|---|
+| Site links to a LinkedIn profile | Lets assistants connect your site and your LinkedIn as one person. | Link your `linkedin.com/in/...` URL on the site and in JSON-LD `sameAs`. Make the profile public (Settings & Privacy > Visibility > Edit your public profile). |
+| Site links to a GitHub profile | Same, for public code. | Link `github.com/<user>` on the site and in `sameAs`. |
+| GitHub profile README exists and links to the site | Shows a summary at the top of your GitHub profile, and gives crawlers another page about you that points back to your site. | Create a public repo named exactly like your username with a `README.md`. |
+
 ## Answers (checked by the skill, not the script)
 
 For each question in the persona's "Questions people will ask an AI" list, the site should have a plain-text answer an assistant can quote: a "who is" paragraph, a "Good fit for" section, and proof points as standalone facts.

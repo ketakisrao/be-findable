@@ -342,7 +342,7 @@ def short(text: str, n=70) -> str:
 # Checks
 # --------------------------------------------------------------------------
 
-def run(fetch, base_url: str, max_pages: int, mode: str) -> Report:
+def run(fetch, base_url: str, max_pages: int, mode: str, check_profiles: bool = False) -> Report:
     report = Report(target=base_url, mode=mode)
     base = base_url.rstrip("/") + "/"
     host = urlparse(base).netloc.lower()
@@ -586,6 +586,42 @@ def run(fetch, base_url: str, max_pages: int, mode: str) -> Report:
     elif llms_links:
         report.add(G, PASS, "Links in llms.txt work", f"{len(llms_links)} links")
 
+    # ---- Profiles (off-site) -------------------------------------------------------------
+    G = "Profiles"
+    profile_urls = set()
+    if hp:
+        for per in persons[:1]:
+            same = per.get("sameAs") or []
+            profile_urls.update([same] if isinstance(same, str) else same)
+    for p in parsed.values():
+        profile_urls.update(h for h, _ in p.links)
+    linkedin = sorted(u for u in profile_urls if re.search(r"linkedin\.com/in/[^/?#]+", u or ""))
+    gh_users = sorted({m.group(1) for u in profile_urls
+                       if (m := re.match(r"https?://(?:www\.)?github\.com/([A-Za-z0-9-]+)/?$", (u or "").strip()))})
+    if linkedin:
+        report.add(G, PASS, "Site links to a LinkedIn profile", linkedin[0])
+    else:
+        report.add(G, WARN, "Site links to a LinkedIn profile", "add your profile URL to the site and to JSON-LD sameAs")
+    if gh_users:
+        report.add(G, PASS, "Site links to a GitHub profile", "github.com/" + gh_users[0])
+        if check_profiles:
+            user = gh_users[0]
+            net = HttpFetcher(timeout=10)
+            readme = net.get(f"https://raw.githubusercontent.com/{user}/{user}/HEAD/README.md")
+            if readme.ok:
+                if host in readme.text().lower():
+                    report.add(G, PASS, "GitHub profile README links to the site", f"{user}/{user}")
+                else:
+                    report.add(G, WARN, "GitHub profile README links to the site",
+                               f"{user}/{user} exists but doesn't link to {host}")
+            elif readme.status == 404:
+                report.add(G, WARN, "GitHub profile README exists",
+                           f"create a public repo named {user} with a README.md; it shows on your profile page")
+            else:
+                report.add(G, WARN, "GitHub profile README exists", "couldn't check (network)")
+    else:
+        report.add(G, WARN, "Site links to a GitHub profile", "add it if you have public work there")
+
     return report
 
 
@@ -593,33 +629,38 @@ def run(fetch, base_url: str, max_pages: int, mode: str) -> Report:
 # Output
 # --------------------------------------------------------------------------
 
-def print_report(report: Report, verbose: bool, quiet: bool = False):
+def print_report(report: Report, quiet: bool = False):
     color = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
     paint = {PASS: "\033[32m", WARN: "\033[33m", FAIL: "\033[31m"}
     reset = "\033[0m"
-    print(f"\nbe-findable report for {report.target} ({report.mode})\n")
-    groups = []
-    for c in report.checks:
-        if c.group not in groups:
-            groups.append(c.group)
-    for g in groups:
-        shown = [c for c in report.checks if c.group == g and not (quiet and c.status == PASS)]
-        if not shown:
-            continue
-        print(g)
-        for c in shown:
-            tag = ICON[c.status]
-            if color:
-                tag = paint[c.status] + tag + reset
-            line = f"  {tag}  {c.title}"
-            if c.detail:
-                line += f" - {c.detail}"
-            if c.url and c.status != PASS:
-                line += f"\n        {c.url}"
-            print(line)
+
+    def line(c):
+        tag = ICON[c.status]
+        if color:
+            tag = paint[c.status] + tag + reset
+        out = f"  {tag}  [{c.group}] {c.title}"
+        if c.detail:
+            out += f" - {c.detail}"
+        if c.url and c.status != PASS:
+            out += f"\n        {c.url}"
+        return out
+
+    print(f"\nbe-findable assessment for {report.target} ({report.mode})\n")
+    present = [c for c in report.checks if c.status == PASS]
+    missing = [c for c in report.checks if c.status == FAIL] + [c for c in report.checks if c.status == WARN]
+    if not quiet:
+        print(f"Already in place ({len(present)})")
+        for c in present:
+            print(line(c))
         print()
+    print(f"Missing or needs work ({len(missing)})")
+    for c in missing:
+        print(line(c))
+    if not missing:
+        print("  Nothing. Nice work.")
+    print()
     n = report.counts()
-    print(f"Summary: {n[PASS]} passed, {n[WARN]} warnings, {n[FAIL]} failed\n")
+    print(f"Summary: {n[PASS]} in place, {n[FAIL]} missing, {n[WARN]} to improve\n")
 
 
 def main(argv=None):
@@ -631,7 +672,8 @@ def main(argv=None):
     ap.add_argument("--json", metavar="FILE", help="also write the report as JSON")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     ap.add_argument("--user-agent", default=USER_AGENT, help="User-Agent to send (live mode)")
-    ap.add_argument("--quiet", action="store_true", help="only show warnings and failures")
+    ap.add_argument("--quiet", action="store_true", help="only show what's missing")
+    ap.add_argument("--skip-profiles", action="store_true", help="don't check your GitHub profile README online")
     ap.add_argument("--version", action="version", version=VERSION)
     args = ap.parse_args(argv)
 
@@ -647,8 +689,8 @@ def main(argv=None):
         base = args.url if "://" in args.url else "https://" + args.url
         fetch, mode = HttpFetcher(user_agent=args.user_agent), "live"
 
-    report = run(fetch, base, args.max_pages, mode)
-    print_report(report, False, args.quiet)
+    report = run(fetch, base, args.max_pages, mode, check_profiles=not args.skip_profiles)
+    print_report(report, args.quiet)
 
     if args.json:
         payload = {
