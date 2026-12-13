@@ -33,6 +33,12 @@ Use this to explain results to the person, or to check a site by hand when the s
 | Link preview (Open Graph) tags | Controls the card shown when the site is shared on LinkedIn, Slack, etc. | Add `og:title`, `og:description`, `og:url`, `og:image`. |
 | JSON-LD Person data | Tells search engines, in a structured way, who the person is and which profiles are theirs. | Add the Person block (template in `assets/templates/`). |
 | sameAs lists real profiles | Connects the site to LinkedIn, GitHub, etc. so AI tools tie them together. | Use exact profile URLs, not `https://linkedin.com`. |
+| Name is consistent | The same name in the homepage title, JSON-LD and llms.txt helps assistants know these describe one person. | Use the same full name everywhere. |
+| llms.txt answers fit questions | A "Good fit for" section with evidence lets an assistant answer "Is X a good fit for Y?". | Add the section from the persona file. |
+
+## Answers (checked by the skill, not the script)
+
+For each question in the persona's "Questions people will ask an AI" list, the site should have a plain-text answer an assistant can quote: a "who is" paragraph, a "Good fit for" section, and proof points as standalone facts.
 
 ## Links
 
@@ -46,4 +52,5 @@ Use this to explain results to the person, or to check a site by hand when the s
 
 - Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 - Keep LinkedIn headline and GitHub bio consistent with the site.
-- Self-host profile photos; temporary image URLs (e.g. from AI design tools) can expire.
+- Link to the site from every profile and anywhere they publish.
+- Self-host profile photos; temporary or hot-linked image URLs can break.

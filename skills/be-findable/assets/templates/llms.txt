@@ -1,21 +1,20 @@
 # {Full Name}
 
-> {Headline}. {One or two sentences: what you do, for whom, and your current focus. Written from your persona file.}
+> {Full Name} is a {headline} who {what you do and for whom}. {Current focus}. {One standout proof point}.
 
-## What I do
-- {Strength, in plain words}
-- {Strength}
-- {Strength}
+## Good fit for
+- {Role, problem type or environment}: {evidence}
+- {Fit}: {evidence}
 
 ## Selected impact
-- {Outcome with a number you are OK to publish}
+- {Outcome with a number and context}
 - {Outcome}
 
 ## Skills
-{Comma-separated list of skills and tools}
+{Comma-separated skills and tools}
 
-## Writing
-- [{Article title}](https://YOUR-SITE.example/writing/slug)
+## Writing and projects
+- [{Title}](https://YOUR-SITE.example/path): {one-line summary}
 
 ## Links
 - Website: https://YOUR-SITE.example/

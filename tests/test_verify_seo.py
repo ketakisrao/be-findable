@@ -30,6 +30,10 @@ class GoodSite(unittest.TestCase):
     def test_finds_person(self):
         self.assertIn(v.PASS, statuses(self.r, "JSON-LD Person data on homepage"))
 
+    def test_name_consistent_and_fit(self):
+        self.assertIn(v.PASS, statuses(self.r, "Same name on homepage title, JSON-LD and llms.txt"))
+        self.assertIn(v.PASS, statuses(self.r, "llms.txt has a 'Good fit for' section"))
+
     def test_pages_linked(self):
         self.assertIn(v.PASS, statuses(self.r, "Pages are reachable through real <a href> links"))
 
@@ -59,6 +63,18 @@ class BadSite(unittest.TestCase):
     def test_shared_canonical_and_titles(self):
         self.assertIn(v.WARN, statuses(self.r, "Canonical URL points to this page"))
         self.assertIn(v.WARN, statuses(self.r, "Each page has its own title"))
+
+
+class NameMismatch(unittest.TestCase):
+    def test_mismatch_warns(self):
+        import shutil, tempfile
+        d = Path(tempfile.mkdtemp())
+        shutil.copytree(FIX / "good", d / "site")
+        (d / "site" / "llms.txt").write_text("# A. King\n\n> Someone.\n")
+        r = v.run(v.DirFetcher(str(d / "site"), BASE), BASE, 50, "test")
+        self.assertIn(v.WARN, statuses(r, "Same name on homepage title, JSON-LD and llms.txt"))
+        self.assertIn(v.WARN, statuses(r, "llms.txt has a 'Good fit for' section"))
+        shutil.rmtree(d)
 
 
 class Robots(unittest.TestCase):

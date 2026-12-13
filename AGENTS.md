@@ -4,7 +4,7 @@ This repo contains one agent skill, **be-findable**, in the open [Agent Skills](
 
 If you are an AI coding agent and the user wants their personal website or portfolio to be found and understood by search engines and AI tools:
 
-1. Read `skills/be-findable/SKILL.md` and follow its workflow: interview → audit → plan (wait for approval) → apply → verify.
+1. Read `skills/be-findable/SKILL.md` and follow its workflow: draft a persona from the existing portfolio → confirm and fill gaps with the user → audit → plan (wait for approval) → apply → verify.
 2. Run the verifier with Python 3.9+ (no installs needed):
    ```
    python3 skills/be-findable/scripts/verify_seo.py https://their-site.example

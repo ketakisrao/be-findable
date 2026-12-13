@@ -1,6 +1,9 @@
 # Ada Lovelace
 
-> Staff engineer building AI agents.
+> Ada Lovelace is a staff engineer building AI agents.
+
+## Good fit for
+- Teams shipping AI agents: built eval pipelines used by 4 teams
 
 ## Writing
 - [First post](https://ada.example/blog/first-post)

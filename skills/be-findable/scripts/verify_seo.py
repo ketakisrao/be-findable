@@ -8,7 +8,7 @@ Standard library only. Python 3.9+.
 Usage:
   python3 verify_seo.py https://you.github.io
   python3 verify_seo.py https://you.github.io --json report.json
-  python3 verify_seo.py --dir dist/browser --base-url https://you.github.io
+  python3 verify_seo.py --dir dist --base-url https://you.github.io
 
 Exit codes: 0 = no failures, 1 = at least one failure (or warning with
 --strict), 2 = could not run (bad arguments or site unreachable).
@@ -408,6 +408,7 @@ def run(fetch, base_url: str, max_pages: int, mode: str) -> Report:
     # ---- llms.txt ----------------------------------------------------------
     llms = fetch.get(urljoin(base, "/llms.txt"))
     llms_links: list[str] = []
+    llms_name = ""
     if llms.ok and not llms.text().lstrip().lower().startswith("<!doctype"):
         txt = llms.text()
         lines = [l for l in txt.splitlines() if l.strip()]
@@ -417,6 +418,13 @@ def run(fetch, base_url: str, max_pages: int, mode: str) -> Report:
         if not any(l.startswith(">") for l in lines):
             report.add(G, WARN, "llms.txt has a one-paragraph summary", "add a '> ...' line under the heading")
         llms_links = re.findall(r"\]\((https?://[^)\s]+)\)", txt)
+        if lines and lines[0].startswith("# "):
+            llms_name = lines[0][2:].strip()
+        if not re.search(r"^#{2,3}\s.*(fit|good for|work with|hire|services|expertise|what i do)", txt, re.I | re.M):
+            report.add(G, WARN, "llms.txt has a 'Good fit for' section",
+                       "add the roles or problems you're strongest in, with evidence, so assistants can answer fit questions")
+        else:
+            report.add(G, PASS, "llms.txt has a 'Good fit for' section")
     elif llms.ok:
         report.add(G, FAIL, "llms.txt exists", "the URL returns an HTML page (probably your app's fallback), not a text file", llms.url)
     else:
@@ -526,6 +534,21 @@ def run(fetch, base_url: str, max_pages: int, mode: str) -> Report:
                     report.add(G, FAIL, "JSON-LD sameAs links point to real profiles", "placeholder: " + ", ".join(bad), base)
                 else:
                     report.add(G, PASS, "JSON-LD Person lists profiles (sameAs)", f"{len(same)} profiles")
+
+    # ---- Name consistency -------------------------------------------------------------
+    if hp:
+        person_name = ""
+        if persons and isinstance(persons[0].get("name"), str):
+            person_name = persons[0]["name"].strip()
+        name = person_name or llms_name
+        if name:
+            where = {"homepage title": hp.title, "JSON-LD Person": person_name, "llms.txt heading": llms_name}
+            missing = [k for k, v in where.items() if not v or name.lower() not in v.lower()]
+            if missing:
+                report.add(G, WARN, "Same name on homepage title, JSON-LD and llms.txt",
+                           f"'{name}' not found in: " + ", ".join(missing), base)
+            else:
+                report.add(G, PASS, "Same name on homepage title, JSON-LD and llms.txt", name)
 
     # ---- Links --------------------------------------------------------------------------
     G = "Links"
