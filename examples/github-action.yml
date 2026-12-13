@@ -1,0 +1,47 @@
+# Copy to .github/workflows/be-findable.yml in your site's repo.
+# Checks the build before deploy, and the live site after GitHub Pages publishes.
+name: be-findable
+
+on:
+  pull_request:
+  page_build:          # fires after a branch-based GitHub Pages build
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"   # weekly, Monday
+
+env:
+  SITE_URL: https://YOUR-SITE.example   # change this
+  BUILD_DIR: dist                        # change to your build output folder
+
+jobs:
+  build-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Add your build steps here, e.g.:
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: 22 }
+      # - run: npm ci && npm run build
+      - name: Get the verifier
+        run: curl -sSfLo verify_seo.py https://raw.githubusercontent.com/ketakisrao/be-findable/main/skills/be-findable/scripts/verify_seo.py
+      - name: Check build output
+        run: python3 verify_seo.py --dir "$BUILD_DIR" --base-url "$SITE_URL" --json be-findable.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: be-findable-report, path: be-findable.json }
+
+  live-check:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Pages to update
+        if: github.event_name == 'page_build'
+        run: sleep 60
+      - name: Get the verifier
+        run: curl -sSfLo verify_seo.py https://raw.githubusercontent.com/ketakisrao/be-findable/main/skills/be-findable/scripts/verify_seo.py
+      - name: Check live site
+        run: python3 verify_seo.py "$SITE_URL" --json be-findable.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: be-findable-report, path: be-findable.json }

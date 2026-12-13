@@ -1,0 +1,23 @@
+# {Full Name}
+
+> {Headline}. {One or two sentences: what you do, for whom, and your current focus. Written from your persona file.}
+
+## What I do
+- {Strength, in plain words}
+- {Strength}
+- {Strength}
+
+## Selected impact
+- {Outcome with a number you are OK to publish}
+- {Outcome}
+
+## Skills
+{Comma-separated list of skills and tools}
+
+## Writing
+- [{Article title}](https://YOUR-SITE.example/writing/slug)
+
+## Links
+- Website: https://YOUR-SITE.example/
+- LinkedIn: https://www.linkedin.com/in/{handle}/
+- GitHub: https://github.com/{handle}

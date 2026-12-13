@@ -1,0 +1,6 @@
+# Ada Lovelace
+
+> Staff engineer building AI agents.
+
+## Writing
+- [First post](https://ada.example/blog/first-post)
