@@ -40,6 +40,7 @@ Use this to explain results to the person, or to check a site by hand when the s
 
 | Check | What it does | How to fix |
 |---|---|---|
+| Site is on its own domain | A domain you own is a stable address that search engines and AI assistants can attribute to you. Sites on shared subdomains (`github.io`, `netlify.app`, `vercel.app`) often don't surface on their own. | Buy a domain, set it as the custom domain in your host, redirect the old address, and update every link to the new domain. |
 | Site links to a LinkedIn profile | Lets assistants connect your site and your LinkedIn as one person. | Link your `linkedin.com/in/...` URL on the site and in JSON-LD `sameAs`. Make the profile public (Settings & Privacy > Visibility > Edit your public profile). |
 | Site links to a GitHub profile | Same, for public code. | Link `github.com/<user>` on the site and in `sameAs`. |
 | GitHub profile README exists and links to the site | Shows a summary at the top of your GitHub profile, and gives crawlers another page about you that points back to your site. | Create a public repo named exactly like your username with a `README.md`. |
@@ -59,6 +60,7 @@ For each question in the persona's "Questions people will ask an AI" list, the s
 ## Outside the site (person does these)
 
 - Submit the sitemap in Google Search Console and Bing Webmaster Tools.
+- Link the site from LinkedIn: Contact info > Website, and a link in the Featured section.
 - Keep LinkedIn headline and GitHub bio consistent with the site.
 - Link to the site from every profile and anywhere they publish.
 - Self-host profile photos; temporary or hot-linked image URLs can break.

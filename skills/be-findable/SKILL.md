@@ -26,13 +26,13 @@ Start here every time, before asking questions.
   ```
   python3 scripts/verify_seo.py --dir <build-folder> --base-url https://their-site.example
   ```
-  It checks crawl files, pages, identity data, links and profiles (LinkedIn link, GitHub profile README). If you can't run it, check `references/checklist.md` by hand.
+  It checks crawl files, pages, identity data, links and profiles (own domain, LinkedIn link, GitHub profile README). If you can't run it, check `references/checklist.md` by hand.
 - **Review the content**, which the script can't judge:
   - Is there a short "who is" paragraph near the top of the homepage?
   - Is there a "Good fit for" section or equivalent, with evidence?
   - Are achievements written as standalone facts with numbers, or buried in paragraphs?
   - Does the site answer "Who is <name>?" and "What has <name> built?" in plain text?
-- **Identify the framework or platform** and how it is deployed (`references/frameworks.md`).
+- **Identify the framework or platform** and how it is deployed (`references/frameworks.md`), including whether the site is on its own domain or a free subdomain like `github.io` or `netlify.app`.
 
 Show the person two short lists:
 
@@ -109,8 +109,9 @@ Tell the person, briefly:
 **Next steps only they can do** (include the ones that apply):
 
 - **Deploy**, then re-run the verifier on the live site. Static hosts can take a few minutes to update.
+- **Use your own domain**: if the site lives on a free subdomain (`you.github.io`, `you.netlify.app`), buy a domain, point it at the site in the host's custom-domain settings, and make sure the old address redirects to it. Then use the new domain in every link: profiles, READMEs, llms.txt, sitemap and JSON-LD. A domain you own is a stable address that search engines and AI assistants can attribute to you; a shared subdomain often doesn't surface on its own.
 - **Make LinkedIn public**: Settings & Privacy > Visibility > Edit your public profile, then turn on "Your profile's public visibility". Without it, crawlers and AI assistants see little or nothing.
-- **Match LinkedIn to the site**: same name and headline, and add the website under Contact info.
+- **Link the site from LinkedIn**: add it under Contact info > Website, and as a link in the Featured section. LinkedIn is often the first source an assistant finds, and a link from it lends the site credibility and ties the two together as one person. Keep the name and headline the same on both.
 - **Add a GitHub profile README**: create a public repo named exactly like their username, with a `README.md` containing the "who is" paragraph and a link to the site. It appears on their GitHub profile page.
 - **Link to the site** from every profile and anywhere they publish (talks, articles, newsletters).
 - **Submit the sitemap** in Google Search Console and Bing Webmaster Tools.

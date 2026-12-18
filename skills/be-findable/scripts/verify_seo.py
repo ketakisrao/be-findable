@@ -60,6 +60,15 @@ PLACEHOLDER_HREFS = {
     "https://scholar.google.com", "https://bsky.app",
 }
 
+# Free hosting subdomains. A site here works, but a domain the person owns is
+# easier for search engines and AI assistants to trust and attribute to them.
+SHARED_HOSTS = (
+    "github.io", "gitlab.io", "netlify.app", "vercel.app", "pages.dev", "web.app",
+    "firebaseapp.com", "onrender.com", "herokuapp.com", "fly.dev", "surge.sh",
+    "wordpress.com", "wixsite.com", "squarespace.com", "webflow.io", "framer.website",
+    "carrd.co", "notion.site", "substack.com", "medium.com", "blogspot.com",
+)
+
 PASS, WARN, FAIL = "pass", "warn", "fail"
 ICON = {PASS: "PASS", WARN: "WARN", FAIL: "FAIL"}
 
@@ -588,6 +597,14 @@ def run(fetch, base_url: str, max_pages: int, mode: str, check_profiles: bool = 
 
     # ---- Profiles (off-site) -------------------------------------------------------------
     G = "Profiles"
+    bare = host.split(":")[0]
+    shared = next((h for h in SHARED_HOSTS if bare == h or bare.endswith("." + h)), None)
+    if shared:
+        report.add(G, WARN, "Site is on its own domain",
+                   f"{bare} is a shared {shared} address; point a domain you own at the site, "
+                   "redirect this address to it, and use the new domain in every link")
+    else:
+        report.add(G, PASS, "Site is on its own domain", bare)
     profile_urls = set()
     if hp:
         for per in persons[:1]:

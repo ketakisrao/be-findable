@@ -77,6 +77,16 @@ class NameMismatch(unittest.TestCase):
         shutil.rmtree(d)
 
 
+class OwnDomain(unittest.TestCase):
+    def test_own_domain_passes(self):
+        self.assertIn(v.PASS, statuses(run("good"), "Site is on its own domain"))
+
+    def test_shared_host_warns(self):
+        base = "https://ada.github.io"
+        r = v.run(v.DirFetcher(str(FIX / "good"), base), base, 50, "test")
+        self.assertIn(v.WARN, statuses(r, "Site is on its own domain"))
+
+
 class Robots(unittest.TestCase):
     def test_specific_group_wins(self):
         groups, sm = v.parse_robots("User-agent: *\nDisallow: /\n\nUser-agent: ClaudeBot\nAllow: /\nSitemap: https://x/s.xml")

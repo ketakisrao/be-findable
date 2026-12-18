@@ -4,7 +4,7 @@
 
 Interviews test a moment, not a career. Meanwhile, hiring managers ask Claude, Gemini and ChatGPT things like *"Who is Priya Shah?"* or *"Is she a good fit for our platform team?"* Those assistants can only answer from what they can find and read on your site, and most portfolios make that hard.
 
-be-findable makes your real work readable, in your own words, so the right person can reach out with the right opportunity. It works for engineers, designers, PMs and anyone with a portfolio, blog or personal site. [Why I built it](https://ketakisrao.github.io/journal/let-your-work-speak).
+be-findable makes your real work readable, in your own words, so the right person can reach out with the right opportunity. It works for engineers, designers, PMs and anyone with a portfolio, blog or personal site. [Why I built it](https://www.ketakisrao.com/journal/let-your-work-speak).
 
 ## Try it
 
@@ -18,7 +18,7 @@ The skill will:
 2. **Understand you** by reading your portfolio, then ask only what it can't find: your goals, audience, what to keep private.
 3. **Plan** the exact changes. Nothing changes until you approve.
 4. **Optimize** your site.
-5. **Hand off** with what it covered and what only you can do, like making LinkedIn public (Settings & Privacy > Visibility > Edit your public profile) or adding a GitHub profile README.
+5. **Hand off** with what it covered and what only you can do, like moving your site to a domain you own, linking it from LinkedIn, making LinkedIn public (Settings & Privacy > Visibility > Edit your public profile) or adding a GitHub profile README.
 
 It never invents facts about you.
 
