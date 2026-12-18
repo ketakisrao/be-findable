@@ -1,12 +1,12 @@
 ---
 name: be-findable
-description: Make a person's real work visible to hiring managers, collaborators and the AI assistants they ask (Claude, Gemini, ChatGPT, Perplexity), so questions like "Who is <name>?", "What has <name> built?" or "Is <name> a good fit for <role>?" get accurate answers from the person's own site. Use when someone shares their website, portfolio or blog, asks how findable they are, or asks for SEO, llms.txt, sitemap, robots.txt, structured data or "AI visibility".
+description: Make a person's real work visible to the people who might work with them (collaborators, teams, organizers, peers) and the AI assistants they ask (Claude, Gemini, ChatGPT, Perplexity), so questions like "Who is <name>?", "What has <name> built?" or "Is <name> a good fit for <role>?" get accurate answers from the person's own site. Use when someone shares their website, portfolio or blog, asks how findable they are, or asks for SEO, llms.txt, sitemap, robots.txt, structured data or "AI visibility".
 license: MIT
 ---
 
 # be-findable
 
-Hiring often judges people on one interview instead of years of work. This skill helps engineers, designers, PMs and anyone else make their day-to-day work readable, so the right person can find them for the right opportunity.
+Most of a person's best work is invisible from the outside, so others can't tell whether they're a good fit for a project, team or collaboration. This skill helps engineers, designers, PMs and anyone else make their day-to-day work readable, so the right person can find them for the right opportunity.
 
 It puts accurate information about the person on their own site, in a form search engines and AI assistants can read and quote, then verifies it is live. The person decides what gets said. Never invent facts, numbers, titles, employers, seniority or fit.
 

@@ -2,7 +2,7 @@
 
 **Let your work speak for you.**
 
-Interviews test a moment, not a career. Meanwhile, hiring managers ask Claude, Gemini and ChatGPT things like *"Who is Priya Shah?"* or *"Is she a good fit for our platform team?"* Those assistants can only answer from what they can find and read on your site, and most portfolios make that hard.
+Most of your best work is invisible from the outside. Meanwhile, people ask Claude, Gemini and ChatGPT things like *"Who is Priya Shah?"* or *"Would she be a good fit for our platform team?"* Those assistants can only answer from what they can find and read on your site, and most portfolios make that hard.
 
 be-findable makes your real work readable, in your own words, so the right person can reach out with the right opportunity. It works for engineers, designers, PMs and anyone with a portfolio, blog or personal site. [Why I built it](https://www.ketakisrao.com/journal/let-your-work-speak).
 
